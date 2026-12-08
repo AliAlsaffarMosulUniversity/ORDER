@@ -129,13 +129,13 @@ body{font-family:Taj,sans-serif;color:var(--ink);display:flex;gap:24px;justify-c
   </div>
 
   <div class="bd-fit"><div class="bd">
-    <div class="to" id="o_salutation">إلى الباحثين</div>
+    <div class="to" id="o_salutation">إلى المقيم العلمي المحترم</div>
     <div class="authors" id="o_authors"></div>
 
-    <p class="lead">تحية طيبة…<br>يسرّ اللجنة التحضيرية أن تُعلمكم بأن بحثكم الموسوم:</p>
+    <p class="lead">تحية طيبة…<br>يسرّ اللجنة العلمية أن ترسل إليكم البحث الموسوم:</p>
     <div class="paper"><div class="letter-badge" id="o_participation" hidden></div><div class="lbl">عنوان البحث</div><div class="pt" id="o_title"></div></div>
 
-    <p class="lead" style="margin-top:4mm">قد اجتاز التحكيم العلمي، وتمّ قبوله للمشاركة في المؤتمر العلمي المحلي الموسوم:</p>
+    <p class="lead" style="margin-top:4mm">راجين التفضل بتقييمه علمياً، وهو مقدّم للمشاركة في المؤتمر العلمي المحلي الموسوم:</p>
     <div class="conf">
       <div class="ring"></div>
       <span class="tag">المؤتمر العلمي المحلي · ICAIGS 2026</span>
@@ -149,7 +149,7 @@ body{font-family:Taj,sans-serif;color:var(--ink);display:flex;gap:24px;justify-c
       <div class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="#c9a24a" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg><div><small>الموقع الإلكتروني</small><span class="l">icaigs.uomosul.edu.iq</span></div></div>
     </div>
 
-    <p class="close">نشكركم على إسهامكم العلمي القيّم، ونتطلّع إلى مشاركتكم في أعمال المؤتمر.<br><b style="color:var(--navy)">مع خالص التقدير والاحترام</b></p>
+    <p class="close">نشكركم على تعاونكم العلمي القيّم في تقييم البحث.<br><b style="color:var(--navy)">مع خالص التقدير والاحترام</b></p>
 
     <div class="sign">
       <div class="sg"><div class="signature"><img id="o_sig" alt="توقيع رئيس اللجنة العلمية" hidden></div>
@@ -173,7 +173,7 @@ body{font-family:Taj,sans-serif;color:var(--ink);display:flex;gap:24px;justify-c
     <button type="button" aria-pressed="false">مشاركة إلكترونية</button>
     <button type="button" aria-pressed="false">مشاركة حضورية</button>
   </div>
-  <label>أسماء الباحثين (كل اسم في سطر)</label><textarea id="i_authors"></textarea>
+  <label>اسم المقيم العلمي</label><input id="i_authors" value="">
   <label>عنوان البحث</label><textarea id="i_title"></textarea>
   <label>اسم الموقّع</label><input id="i_s1" value="أ.د. زياد هاشم السقا">
   <label>الصفة الأولى</label><input id="i_s2" value="رئيس اللجنة العلمية للمؤتمر">
@@ -184,7 +184,7 @@ body{font-family:Taj,sans-serif;color:var(--ink);display:flex;gap:24px;justify-c
 </aside>
 
 <script>
-const ph={pid:'Paper ID: —',authors:'اسم الباحث الأول\nاسم الباحث الثاني',title:'يُكتب عنوان البحث هنا كما ورد في نظام التقديم'};
+const ph={pid:'Paper ID: —',authors:'اسم المقيم العلمي',title:'يُكتب عنوان البحث هنا كما ورد في نظام التقديم'};
 function fitLetter(){
   const page=document.getElementById('page');
   const body=page.querySelector('.bd');
@@ -205,7 +205,7 @@ function bind(){
   set('title',v('title')||ph.title);
   ['s1','s2','s3'].forEach(k=>set(k,v(k)));
   const authors=(v('authors')||ph.authors).split('\n').map(name=>name.trim()).filter(Boolean);
-  set('salutation',authors.length===1?'إلى الباحث المحترم':'إلى الباحثين');
+  set('salutation','إلى المقيم العلمي المحترم');
   const box=document.getElementById('o_authors'); box.innerHTML='';
   authors.forEach(n=>{const d=document.createElement('div');d.className='author';d.textContent=n;box.appendChild(d)});
   fitLetter();
