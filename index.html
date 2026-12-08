@@ -90,9 +90,6 @@ body{font-family:Taj,sans-serif;color:var(--ink);display:flex;gap:24px;justify-c
 .panel input,.panel textarea{width:100%;font-family:Taj;font-size:14px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;color:var(--ink);background:var(--tint)}
 .panel textarea{min-height:64px;resize:vertical}
 .panel button{margin-top:14px;width:100%;font-family:Taj;font-weight:800;font-size:15px;border:0;border-radius:10px;padding:11px;background:var(--navy);color:#fff;cursor:pointer}
-.participation-options{display:flex;gap:8px}
-.participation-options button{margin-top:0;border:1px solid var(--navy);padding:7px;background:#fff;color:var(--navy);font-size:13px}
-.participation-options button[aria-pressed="true"]{background:var(--navy);color:#fff}
 .panel p{font-size:12px;color:var(--mute);margin-top:8px;line-height:1.7}
 @media (max-width:1000px){body{flex-direction:column;align-items:center}.panel{position:static;width:100%;max-width:210mm}.page{transform-origin:top center}}
 @media print{html,body{background:#fff}body{padding:0;display:block}.panel{display:none}.page{box-shadow:none;height:296.5mm;break-inside:avoid}}
@@ -133,7 +130,7 @@ body{font-family:Taj,sans-serif;color:var(--ink);display:flex;gap:24px;justify-c
     <div class="authors" id="o_authors"></div>
 
     <p class="lead">تحية طيبة…<br>يسرّ اللجنة العلمية أن ترسل إليكم البحث الموسوم:</p>
-    <div class="paper"><div class="letter-badge" id="o_participation" hidden></div><div class="lbl">عنوان البحث</div><div class="pt" id="o_title"></div></div>
+    <div class="paper"><div class="lbl">عنوان البحث</div><div class="pt" id="o_title"></div></div>
 
     <p class="lead" style="margin-top:4mm">راجين التفضل بتقييمه علمياً، وهو مقدّم للمشاركة في المؤتمر العلمي المحلي الموسوم:</p>
     <div class="conf">
@@ -168,11 +165,6 @@ body{font-family:Taj,sans-serif;color:var(--ink);display:flex;gap:24px;justify-c
 <aside class="panel">
   <h2>بيانات الخطاب</h2>
   <label>رقم البحث (Paper ID)</label><input id="i_pid" value="">
-  <label id="participation-label">نوع المشاركة</label>
-  <div class="participation-options" role="group" aria-labelledby="participation-label">
-    <button type="button" aria-pressed="false">مشاركة إلكترونية</button>
-    <button type="button" aria-pressed="false">مشاركة حضورية</button>
-  </div>
   <label>اسم المقيم العلمي</label><input id="i_authors" value="">
   <label>عنوان البحث</label><textarea id="i_title"></textarea>
   <label>اسم الموقّع</label><input id="i_s1" value="أ.د. زياد هاشم السقا">
@@ -211,13 +203,6 @@ function bind(){
   fitLetter();
 }
 document.querySelectorAll('.panel input,.panel textarea').forEach(e=>e.addEventListener('input',bind));
-const participationButtons=document.querySelectorAll('.participation-options button');
-const participationBadge=document.getElementById('o_participation');
-participationButtons.forEach(button=>button.addEventListener('click',()=>{
-  participationButtons.forEach(option=>option.setAttribute('aria-pressed',String(option===button)));
-  participationBadge.textContent=button.textContent;
-  participationBadge.hidden=false;
-}));
 const sigImg=document.getElementById('o_sig');
 function showSig(src){sigImg.src=src;sigImg.hidden=false}
 try{const saved=localStorage.getItem('orderSignature');if(saved)showSig(saved)}catch(e){}
